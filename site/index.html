@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mahzen — yerel, şifreli dosya kasası</title>
+  <meta name="description" content="Mahzen, hassas dosyalarını internete ve buluta çıkmadan, yalnızca kendi bilgisayarında AES-256 ile şifreli saklayan açık kaynaklı bir Windows uygulamasıdır.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#top" aria-label="Mahzen ana sayfa">
+      <img src="favicon.svg" alt="" width="32" height="32">
+      <span>Mahzen</span>
+    </a>
+    <nav aria-label="Bölümler">
+      <a href="#nasil">Nasıl çalışır</a>
+      <a href="#guvenlik">Güvenlik</a>
+      <a href="#indir">İndir</a>
+      <a href="#sss">SSS</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1>Dosyaların yalnızca <em>senin</em> bilgisayarında, şifreli.</h1>
+      <p class="lead">Mahzen hassas dosyalarını internete ya da buluta çıkarmadan, güçlü bir ana parolayla korunan yerel bir kasada saklar. Hesap yok, sunucu yok, ağ bağlantısı yok.</p>
+      <p class="cta">
+        <a class="btn primary" href="https://github.com/erva-nur03/mahzen/releases/latest">Windows için indir</a>
+        <a class="btn" href="https://github.com/erva-nur03/mahzen">Kaynak kodu (GitHub)</a>
+      </p>
+      <p class="note">Açık kaynak (MIT). Mevcut sürüm <strong>imzasızdır</strong>: Windows uyarı verebilir. <a href="#sss">Nedenini ve ne yapabileceğini</a> aşağıda anlattık.</p>
+      <!-- Uygulamanın ekran görüntüsünü eklemek için: site/ klasörüne bir PNG koy ve buraya
+           <img class="shot" src="ekran.png" alt="Mahzen kasa ekranı"> yaz. -->
+    </section>
+
+    <section id="nasil">
+      <h2>Nasıl çalışır?</h2>
+      <ol class="steps">
+        <li><strong>Kasayı oluştur.</strong> Bir ana parola belirle (ya da uygulamanın önerdiği rastgele parolayı kullan). Kasa senin seçtiğin klasörde oluşur.</li>
+        <li><strong>Dosyalarını ekle.</strong> Her dosya, kendi anahtarıyla AES-256-GCM ile şifrelenir. Dosya adları da şifrelidir; diskte rastgele adlı dosyalar görünür.</li>
+        <li><strong>Gerektiğinde aç.</strong> Çift tıkla aç ya da dışarı çıkar. Kasayı kilitleyince ya da hareketsiz kalınca uygulama otomatik kilitlenir.</li>
+      </ol>
+    </section>
+
+    <section id="ozellikler">
+      <h2>Özellikler</h2>
+      <ul class="grid">
+        <li><h3>Tamamen yerel</h3><p>Ağ bağlantısı kurmaz, telemetri yoktur. Kodu inceleyerek doğrulayabilirsin.</p></li>
+        <li><h3>Güçlü şifreleme</h3><p>Parola scrypt ile anahtara dönüşür; dosyalar parçalı AES-256-GCM ile şifrelenir ve kurcalama tespit edilir.</p></li>
+        <li><h3>Parola öner</h3><p>Güçlü ve rastgele parola üretir; panoya kopyalanınca 30 saniye sonra temizler.</p></li>
+        <li><h3>Otomatik kilit</h3><p>Hareketsizlikte ya da pencere küçültülünce kilitlenir. Yanlış denemelerde bekleme süresi artar.</p></li>
+        <li><h3>Ekran koruması</h3><p>Pencere, ekran görüntülerinde ve ekran kayıtlarında görünmez (Windows).</p></li>
+        <li><h3>Doğrula ve yedekle</h3><p>Tüm dosyaların bozulmadığını denetle; kasayı şifreli tek bir zip olarak yedekle.</p></li>
+      </ul>
+    </section>
+
+    <section id="guvenlik">
+      <h2>Güvenlik modeli</h2>
+      <p>Bir şifreleme aracında en önemli şey neyi korumadığını açıkça söylemektir. Kısaca:</p>
+      <div class="two">
+        <div class="card ok">
+          <h3>Korur</h3>
+          <ul>
+            <li>Diskin ya da yedeğin çalınması</li>
+            <li>Kasa klasörünün başkasına geçmesi</li>
+            <li>Dosya içeriğinin <em>ve adlarının</em> okunması</li>
+            <li>Şifreli dosyalara müdahale (bozma, kısaltma, sıra değiştirme)</li>
+          </ul>
+        </div>
+        <div class="card warn">
+          <h3>Korumaz</h3>
+          <ul>
+            <li><strong>Parolanı unutursan</strong> dosyalarını geri getirmenin yolu yoktur (bilerek: hesap ve kurtarma anahtarı yok)</li>
+            <li>Bilgisayarındaki zararlı yazılım (keylogger, bellek okuma)</li>
+            <li>Dosya sayısı, boyutları ve eklenme zamanı şifresiz kalır</li>
+            <li>"Aç" ve "Çıkar" ile üretilen şifresiz kopyalar</li>
+            <li>Kısa ya da tahmin edilebilir bir parola: kasayı ele geçiren biri çevrimdışı deneyebilir</li>
+          </ul>
+        </div>
+      </div>
+      <p>Ayrıntılar, tasarım kararları ve bilinen sınırlar için <a href="https://github.com/erva-nur03/mahzen#güvenlik-modeli-dürüst-sınırlar">README'deki güvenlik bölümüne</a> bak. Bir açık bulduysan <a href="https://github.com/erva-nur03/mahzen/security/advisories/new">özel olarak bildir</a>.</p>
+    </section>
+
+    <section id="indir">
+      <h2>İndir ve doğrula</h2>
+      <p><a class="btn primary" href="https://github.com/erva-nur03/mahzen/releases/latest">Son sürümü GitHub'dan indir</a></p>
+      <p>Sürüm sayfasında <code>Mahzen-…-windows-x64-imzasiz.zip</code>, kaynak kod zip'i ve <code>SHA256SUMS.txt</code> bulunur. İndirdikten sonra özet değerini kontrol et; sayfadaki değerle aynı olmalı:</p>
+      <pre><code>Get-FileHash .\Mahzen-v0.5.0-windows-x64-imzasiz.zip -Algorithm SHA256</code></pre>
+      <p>Zip'i bir klasöre çıkar ve içindeki <code>Mahzen.exe</code>'yi çalıştır. Klasörün tamamı birlikte kalmalıdır.</p>
+      <h3>Ya da kaynaktan çalıştır</h3>
+      <p>Python 3.12 veya üstü kuruluysa (önerilen yol, aşağıdaki Windows uyarısını da atlar):</p>
+      <pre><code>py -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m mahzen</code></pre>
+    </section>
+
+    <section id="sss">
+      <h2>Sık sorulanlar</h2>
+      <details>
+        <summary>Windows neden "bilinmeyen yayımcı" ya da "engellendi" diyor?</summary>
+        <p>Mevcut <code>.exe</code> <strong>kod imzalı değil</strong>. Windows SmartScreen ve (açıksa) Uygulama Denetimi imzasız uygulamalara karşı temkinlidir; bu, uygulamanın zararlı olduğu anlamına gelmez ama bunu senin yerine kanıtlayamaz. Yapabileceklerin: (1) kaynak kodu inceleyip <strong>kaynaktan çalıştırmak</strong>, (2) indirdiğin dosyanın SHA-256 özetini sürüm sayfasındakiyle karşılaştırmak. İmzalı sürüm planlıdır.</p>
+        <p>Güvenlik için <strong>Uygulama Denetimi'ni kapatmanı önermiyoruz</strong>; kapatınca geri açmak Windows'u sıfırlamayı gerektirebilir.</p>
+      </details>
+      <details>
+        <summary>Parolamı unutursam ne olur?</summary>
+        <p>Dosyalarına bir daha ulaşılamaz. Hesap, e-posta, telefon ya da kurtarma anahtarı yoktur; bu bilinçli bir tercihtir (saldırı yüzeyi küçük kalsın diye). Uygulamanın <em>Öner</em> düğmesiyle üretilen parolayı bir yere yazıp sakla.</p>
+      </details>
+      <details>
+        <summary>Neden bulut ya da senkronizasyon yok?</summary>
+        <p>Amaç, dosyalarının yalnızca senin kontrolündeki makinede kalması. Kasa klasörünü ya da <em>Yedek Al</em> ile ürettiğin şifreli zip'i istediğin yere kopyalayabilirsin; yedek de şifrelidir.</p>
+      </details>
+      <details>
+        <summary>Mahzen ağ bağlantısı kuruyor mu?</summary>
+        <p>Hayır. Kod açıktır; <code>mahzen/</code> klasöründe ağ işlemi yapan bir kısım bulunmaz.</p>
+      </details>
+      <details>
+        <summary>Hangi sistemlerde çalışır?</summary>
+        <p>Öncelikli hedef Windows 10/11. Çekirdek ve komut satırı Python'un çalıştığı her yerde çalışır; ekran görüntüsü koruması yalnızca Windows'ta etkindir.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p>Mahzen, <a href="https://github.com/erva-nur03/mahzen/blob/main/LICENSE">MIT lisansı</a> ile yayınlanan açık kaynaklı bir projedir. Bu sayfa çerez kullanmaz ve izleme yapmaz.</p>
+    <p><a href="https://github.com/erva-nur03/mahzen">GitHub</a> · <a href="https://github.com/erva-nur03/mahzen/issues">Sorun bildir</a> · <a href="https://github.com/erva-nur03/mahzen/blob/main/CHANGELOG.md">Sürüm notları</a></p>
+  </footer>
+</body>
+</html>

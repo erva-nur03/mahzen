@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Mahzen">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b4a86"/>
+      <stop offset="1" stop-color="#172545"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#g)"/>
+  <circle cx="128" cy="128" r="76.8" fill="#1d325c" stroke="#cfe0ff" stroke-width="15.4"/>
+  <g stroke="#cfe0ff" stroke-width="10.2" stroke-linecap="round">
+    <line x1="128" y1="128" x2="128" y2="76.8"/>
+    <line x1="128" y1="128" x2="83.7" y2="153.6"/>
+    <line x1="128" y1="128" x2="172.3" y2="153.6"/>
+  </g>
+  <g fill="#cfe0ff">
+    <circle cx="128" cy="128" r="19.2"/>
+    <circle cx="128" cy="76.8" r="11.5"/>
+    <circle cx="83.7" cy="153.6" r="11.5"/>
+    <circle cx="172.3" cy="153.6" r="11.5"/>
+  </g>
+</svg>

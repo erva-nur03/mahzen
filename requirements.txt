@@ -1,0 +1,3 @@
+cryptography>=42
+customtkinter>=5.2   # 4. adımda (arayüz) kullanılacak; çekirdek için gerekmez
+pytest>=8

@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mahzen"
+version = "0.5.1"
+description = "İnternetsiz, yerel şifreli dosya kasası (AES-256-GCM + scrypt)"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "cryptography>=42",
+    "customtkinter>=5.2",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: Microsoft :: Windows",
+    "Topic :: Security :: Cryptography",
+    "Environment :: X11 Applications",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://github.com/erva-nur03/mahzen"
+Source = "https://github.com/erva-nur03/mahzen"
+Issues = "https://github.com/erva-nur03/mahzen/issues"
+
+[project.scripts]
+mahzen = "mahzen.cli:main"
+
+[project.gui-scripts]
+mahzen-gui = "mahzen.gui.app:run"
+
+[tool.setuptools.packages.find]
+include = ["mahzen*"]
+
+[tool.setuptools.package-data]
+mahzen = ["assets/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
